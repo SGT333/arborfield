@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import PhoneIcon from '../components/icons/PhoneIcon.astro';
+import MessageIcon from '../components/icons/MessageIcon.astro';
+import CheckIcon from '../components/icons/CheckIcon.astro';
+import { business } from '../data/site';
+
+const readyList = [
+  'The city or general area of the property',
+  'What you’re trying to decide — a permit, a proposal, a sale',
+  'Photos of the tree, if you have them handy',
+];
+---
+<BaseLayout title="Contact | ArborSolutions" description="Call or text ArborSolutions to schedule an independent arborist assessment in Santa Barbara or San Luis Obispo County.">
+  <!-- Hero -->
+  <section class="border-b border-paper-line bg-grain">
+    <div class="mx-auto max-w-3xl px-5 py-16 text-center sm:px-8 sm:py-24">
+      <Eyebrow class="reveal justify-center">Contact</Eyebrow>
+      <h1 class="reveal mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink text-balance sm:text-5xl">
+        One number. Call or text.
+      </h1>
+      <p class="reveal mx-auto mt-6 max-w-lg text-base leading-relaxed text-ink-soft/85 sm:text-lg">
+        No forms, no call center. Reach {business.ownerName} directly and describe what you need &mdash; most calls take less than five minutes.
+      </p>
+    </div>
+  </section>
+
+  <!-- Big call / text panels -->
+  <section class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+    <div class="reveal-group grid gap-5 sm:grid-cols-2">
+      <a href={business.phoneHref} class="group flex flex-col items-start rounded-3xl border border-ink bg-ink p-8 text-paper transition-transform duration-300 hover:-translate-y-1 sm:p-10">
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-paper/10">
+          <PhoneIcon class="h-5 w-5" />
+        </span>
+        <span class="mt-6 font-display text-2xl font-semibold">Call</span>
+        <span class="mt-2 font-mono text-lg text-accent-light">{business.phoneDisplay}</span>
+        <span class="mt-3 text-sm text-paper/60">Best for a real-time conversation about your situation.</span>
+      </a>
+      <a href={business.smsHref} class="group flex flex-col items-start rounded-3xl border border-paper-line bg-paper p-8 transition-transform duration-300 hover:-translate-y-1 sm:p-10">
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10">
+          <MessageIcon class="h-5 w-5 text-accent" />
+        </span>
+        <span class="mt-6 font-display text-2xl font-semibold text-ink">Text</span>
+        <span class="mt-2 font-mono text-lg text-accent">{business.phoneDisplay}</span>
+        <span class="mt-3 text-sm text-ink-soft/70">Best if you&rsquo;d rather send a photo and details first.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- What to have ready -->
+  <section class="border-y border-paper-line bg-paper-dim/40">
+    <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+      <Eyebrow class="reveal">Before You Reach Out</Eyebrow>
+      <h2 class="reveal mt-4 font-display text-2xl font-semibold text-ink text-balance sm:text-3xl">
+        Nothing required &mdash; but this speeds things up.
+      </h2>
+      <ul class="reveal-group mt-8 space-y-4">
+        {readyList.map((item) => (
+          <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-soft/85 sm:text-base">
+            <CheckIcon class="mt-1 h-4 w-4 shrink-0 text-accent" />
+            {item}
+          </li>
+        ))}
+      </ul>
+      <p class="reveal mt-8 text-sm text-ink-soft/60">
+        Serving {business.counties.join(' and ')}. Not sure if your property is in range? Ask &mdash; it&rsquo;s a quick answer.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

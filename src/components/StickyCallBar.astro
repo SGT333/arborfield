@@ -1,0 +1,15 @@
+---
+import { business } from '../data/site';
+import PhoneIcon from './icons/PhoneIcon.astro';
+import MessageIcon from './icons/MessageIcon.astro';
+---
+<div class="fixed inset-x-0 bottom-0 z-40 flex border-t border-paper-line bg-paper/95 backdrop-blur-md shadow-[0_-8px_24px_-12px_rgba(21,24,28,0.25)] lg:hidden" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+  <a href={business.phoneHref} class="flex flex-1 items-center justify-center gap-2 py-3.5 font-sans text-sm font-semibold text-ink border-r border-paper-line active:bg-paper-dim">
+    <PhoneIcon class="w-4 h-4" />
+    Call
+  </a>
+  <a href={business.smsHref} class="flex flex-1 items-center justify-center gap-2 bg-accent py-3.5 font-sans text-sm font-semibold text-paper active:bg-accent-dark">
+    <MessageIcon class="w-4 h-4" />
+    Text
+  </a>
+</div>
