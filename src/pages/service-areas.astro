@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import CTAButton from '../components/CTAButton.astro';
+import { business, serviceAreas } from '../data/site';
+
+const santaBarbaraCities = serviceAreas.slice(0, 10);
+const sloCities = serviceAreas.slice(10);
+---
+<BaseLayout title="Service Areas | ArborSolutions" description={`ArborSolutions serves ${business.counties.join(' and ')}, including ${serviceAreas.slice(0, 4).join(', ')}, and surrounding communities.`}>
+  <!-- Hero -->
+  <section class="border-b border-paper-line bg-grain">
+    <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+      <Eyebrow class="reveal">Service Areas</Eyebrow>
+      <h1 class="reveal mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink text-balance sm:text-5xl">
+        Santa Barbara &amp; San Luis Obispo Counties.
+      </h1>
+      <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-ink-soft/85 sm:text-lg">
+        On-site inspections across the Central Coast, from the Santa Ynez Valley to the Five Cities. If you&rsquo;re not sure your property is in range, call &mdash; it&rsquo;s a quick answer.
+      </p>
+      <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row">
+        <CTAButton variant="primary" size="lg" mode="call" />
+        <CTAButton variant="outline" size="lg" mode="text" />
+      </div>
+    </div>
+  </section>
+
+  <!-- City lists -->
+  <section class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="reveal-group grid gap-10 sm:grid-cols-2">
+      <div>
+        <Eyebrow>Santa Barbara County</Eyebrow>
+        <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-3">
+          {santaBarbaraCities.map((city) => (
+            <li class="text-sm text-ink-soft/85 sm:text-base">{city}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <Eyebrow>San Luis Obispo County</Eyebrow>
+        <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-3">
+          {sloCities.map((city) => (
+            <li class="text-sm text-ink-soft/85 sm:text-base">{city}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-ink py-20 text-paper sm:py-24 bg-grain">
+    <div class="reveal mx-auto max-w-2xl px-5 text-center sm:px-8">
+      <h2 class="font-display text-3xl font-semibold leading-tight text-balance sm:text-4xl">
+        Not sure if you&rsquo;re in range?
+      </h2>
+      <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-paper/70">
+        Call or text your city or zip code and we&rsquo;ll tell you right away.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <CTAButton variant="primary" size="lg" mode="call" />
+        <CTAButton variant="ghost" size="lg" mode="text" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import CTAButton from '../components/CTAButton.astro';
+import BadgeIcon from '../components/icons/BadgeIcon.astro';
+import CheckIcon from '../components/icons/CheckIcon.astro';
+import { business } from '../data/site';
+
+const credentials = [
+  { label: 'ISA Certified Arborist', detail: business.credentialId },
+  { label: 'TRAQ Qualified', detail: 'Tree Risk Assessment Qualification' },
+  { label: '25+ years', detail: 'Field experience on the Central Coast' },
+];
+
+const values = [
+  {
+    title: 'No tree work, ever',
+    detail: 'ArborSolutions never removes, prunes, or treats a tree. That line never moves — it’s what keeps every finding independent.',
+  },
+  {
+    title: 'Documentation, not opinion',
+    detail: 'Every report follows ISA and TRAQ methodology, so findings hold up with permitting agencies, HOAs, insurers, and courts.',
+  },
+  {
+    title: 'Plain language, written down',
+    detail: 'You get a written report you can hand to a contractor, board, or buyer — not a verbal impression you have to relay yourself.',
+  },
+];
+---
+<BaseLayout title="About Daniel Arrellanes | ArborSolutions" description="ArborSolutions is led by Daniel Arrellanes, an ISA Certified, TRAQ-qualified arborist with 25+ years on California's Central Coast.">
+  <!-- Hero -->
+  <section class="border-b border-paper-line bg-grain">
+    <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+      <Eyebrow class="reveal">About</Eyebrow>
+      <h1 class="reveal mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink text-balance sm:text-5xl">
+        25 years reading trees before you make a decision.
+      </h1>
+      <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-ink-soft/85 sm:text-lg">
+        ArborSolutions is led by {business.ownerName}, {business.ownerTitle}, and long-time Central Coast field professional. He has helped homeowners, HOAs, property managers, the U.S. Government, and real estate professionals make informed decisions before costly tree or landscape work begins.
+      </p>
+      <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row">
+        <CTAButton variant="primary" size="lg" mode="call" />
+        <CTAButton variant="outline" size="lg" mode="text" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="border-b border-paper-line bg-paper-dim/40">
+    <div class="reveal-group mx-auto grid max-w-5xl gap-6 px-5 py-12 sm:grid-cols-3 sm:px-8">
+      {credentials.map((c) => (
+        <div class="flex items-start gap-3">
+          <BadgeIcon class="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+          <div>
+            <p class="font-sans text-sm font-semibold text-ink">{c.label}</p>
+            <p class="mt-0.5 text-sm text-ink-soft/70">{c.detail}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="reveal space-y-5 text-base leading-relaxed text-ink-soft/85 sm:text-lg">
+      <p>
+        Most tree companies make their money selling tree work — removals, pruning, treatments. That creates a built-in incentive: the same person inspecting your tree is the one quoting the job.
+      </p>
+      <p>
+        ArborSolutions was built to remove that conflict entirely. It doesn’t climb trees, doesn’t run a crew, and doesn’t bid on work. The only product is an independent, ISA-certified written assessment — what’s actually happening on site, documented to a standard that holds up with permitting agencies, HOA boards, insurers, and courts.
+      </p>
+      <p>
+        That independence is why homeowners, HOAs, property managers, real estate professionals, and even government agencies across Santa Barbara and San Luis Obispo Counties call before approving major tree or landscape decisions — not after.
+      </p>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="border-y border-paper-line bg-paper-dim/40">
+    <div class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+      <Eyebrow class="reveal">How We Work</Eyebrow>
+      <div class="reveal-group mt-10 grid gap-6 sm:grid-cols-3">
+        {values.map((v) => (
+          <div class="rounded-3xl border border-paper-line bg-paper p-7">
+            <CheckIcon class="h-5 w-5 text-accent" />
+            <h3 class="mt-4 font-display text-lg font-semibold text-ink text-balance">{v.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-soft/75">{v.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-ink py-20 text-paper sm:py-24 bg-grain">
+    <div class="reveal mx-auto max-w-2xl px-5 text-center sm:px-8">
+      <h2 class="font-display text-3xl font-semibold leading-tight text-balance sm:text-4xl">
+        Talk to Daniel directly.
+      </h2>
+      <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-paper/70">
+        No call center, no dispatcher — call or text and reach the arborist who signs the report.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <CTAButton variant="primary" size="lg" mode="call" />
+        <CTAButton variant="ghost" size="lg" mode="text" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import PhoneIcon from './icons/PhoneIcon.astro';
+import MessageIcon from './icons/MessageIcon.astro';
+import { business } from '../data/site';
+
+interface Props {
+  variant?: 'primary' | 'outline' | 'ghost';
+  size?: 'md' | 'lg';
+  mode?: 'call' | 'text';
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  mode = 'call',
+  class: klass = '',
+} = Astro.props;
+
+const href = mode === 'text' ? business.smsHref : business.phoneHref;
+const label = mode === 'text' ? `Text ${business.phoneDisplay}` : `Call ${business.phoneDisplay}`;
+
+const base =
+  'group inline-flex items-center justify-center gap-2.5 rounded-full font-sans font-semibold tracking-tight transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+
+const sizes = {
+  md: 'px-6 py-3 text-sm',
+  lg: 'px-8 py-4 text-base',
+};
+
+const variants = {
+  primary:
+    'bg-accent text-paper shadow-[0_8px_24px_-8px_rgba(193,113,47,0.55)] hover:bg-accent-dark hover:shadow-[0_10px_28px_-6px_rgba(193,113,47,0.6)] hover:-translate-y-0.5 active:translate-y-0',
+  outline:
+    'border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper',
+  ghost:
+    'text-paper/90 hover:text-paper underline underline-offset-4 decoration-paper/40 hover:decoration-paper',
+};
+---
+<a href={href} class:list={[base, sizes[size], variants[variant], klass]}>
+  {mode === 'text' ? <MessageIcon class="w-4 h-4 shrink-0" /> : <PhoneIcon class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:rotate-6" />}
+  <span>{label}</span>
+</a>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import CTAButton from '../components/CTAButton.astro';
+---
+<BaseLayout title="Page Not Found | ArborSolutions">
+  <section class="bg-grain">
+    <div class="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-5 py-20 text-center sm:px-8">
+      <Eyebrow class="justify-center">404</Eyebrow>
+      <h1 class="mt-4 font-display text-4xl font-semibold text-ink text-balance sm:text-5xl">
+        This page isn&rsquo;t documented.
+      </h1>
+      <p class="mt-5 max-w-md text-base leading-relaxed text-ink-soft/80">
+        The page you&rsquo;re looking for doesn&rsquo;t exist. Head back home, or call and we&rsquo;ll point you the right way.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/" class="inline-flex items-center justify-center rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper">
+          Back to home
+        </a>
+        <CTAButton variant="primary" size="md" mode="call" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

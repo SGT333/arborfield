@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import CTAButton from '../../components/CTAButton.astro';
+import CheckIcon from '../../components/icons/CheckIcon.astro';
+import ArrowIcon from '../../components/icons/ArrowIcon.astro';
+import { services } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const otherServices = services.filter((s) => s.slug !== service.slug);
+---
+<BaseLayout title={`${service.name} | ArborSolutions`} description={service.summary}>
+  <!-- Hero -->
+  <section class="border-b border-paper-line bg-grain">
+    <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+      <a href="/#services" class="reveal inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide text-slate transition-colors hover:text-ink">
+        &larr; All services
+      </a>
+      <Eyebrow class="reveal mt-6">{service.eyebrow}</Eyebrow>
+      <h1 class="reveal mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink text-balance sm:text-5xl">
+        {service.name}
+      </h1>
+      <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-ink-soft/85 sm:text-lg">
+        {service.description}
+      </p>
+      <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row">
+        <CTAButton variant="primary" size="lg" mode="call" />
+        <CTAButton variant="outline" size="lg" mode="text" />
+      </div>
+    </div>
+  </section>
+
+  <!-- What's included -->
+  <section class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+    <Eyebrow class="reveal">What&rsquo;s Included</Eyebrow>
+    <div class="reveal-group mt-8 grid gap-5 sm:grid-cols-3">
+      {service.included.map((item, i) => (
+        <div class="rounded-3xl border border-paper-line p-7">
+          <span class="font-mono text-xs text-slate">0{i + 1}</span>
+          <h3 class="mt-4 font-display text-lg font-semibold text-ink text-balance">{item.title}</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-soft/75">{item.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Who it's for / Use cases -->
+  <section class="border-y border-paper-line bg-paper-dim/40">
+    <div class="mx-auto grid max-w-5xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2">
+      <div class="reveal">
+        <Eyebrow>Who This Is For</Eyebrow>
+        <ul class="mt-6 space-y-4">
+          {service.whoFor.map((w) => (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-soft/85 sm:text-base">
+              <CheckIcon class="mt-1 h-4 w-4 shrink-0 text-accent" />
+              {w}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="reveal">
+        <Eyebrow>Common Uses</Eyebrow>
+        <div class="mt-6 flex flex-wrap gap-2.5">
+          {service.useCases.map((u) => (
+            <span class="rounded-full border border-paper-line bg-paper px-4 py-2 text-sm text-ink-soft">{u}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other services -->
+  <section class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+    <Eyebrow class="reveal">Other Services</Eyebrow>
+    <div class="reveal-group mt-8 grid gap-4 sm:grid-cols-2">
+      {otherServices.map((s) => (
+        <a href={`/services/${s.slug}/`} class="group flex items-center justify-between rounded-2xl border border-paper-line px-6 py-5 transition-colors hover:border-ink/20 hover:bg-paper-dim/40">
+          <span>
+            <span class="block font-sans text-sm font-semibold text-ink">{s.name}</span>
+            <span class="mt-1 block font-mono text-[11px] uppercase tracking-wide text-slate">{s.eyebrow}</span>
+          </span>
+          <ArrowIcon class="w-4 h-4 shrink-0 text-ink-soft transition-transform duration-300 group-hover:translate-x-1" />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-ink py-20 text-paper sm:py-24 bg-grain">
+    <div class="reveal mx-auto max-w-2xl px-5 text-center sm:px-8">
+      <h2 class="font-display text-3xl font-semibold leading-tight text-balance sm:text-4xl">
+        Ready to talk about {service.shortName.toLowerCase()}?
+      </h2>
+      <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-paper/70">
+        Call or text and describe what you&rsquo;re looking at. We&rsquo;ll tell you what happens next.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <CTAButton variant="primary" size="lg" mode="call" />
+        <CTAButton variant="ghost" size="lg" mode="text" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
